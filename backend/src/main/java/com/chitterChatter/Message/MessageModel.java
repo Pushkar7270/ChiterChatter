@@ -26,7 +26,7 @@ import lombok.NoArgsConstructor;
 public class MessageModel {
     @Id 
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int messageID;
+    private Integer messageID;
 
     
     @ManyToOne 
@@ -35,7 +35,7 @@ public class MessageModel {
 
     
     private String content;
-    private LocalDateTime timestamp;
+    private LocalDateTime timeStamp;
 
     @ManyToOne
     @JoinColumn(name = "chat_id", referencedColumnName = "chatId")

@@ -28,10 +28,6 @@ public class UserService {
         return userRepository.findByPhoneNumber(number);
     }
 
-    public List<UserModel> getUserByTeamName(String teamName){
-        return userRepository.findByTeamName(teamName);
-    }
-
     public List<UserModel> getUserByStatus(Status status){
         return userRepository.findByStatus(status);
     }

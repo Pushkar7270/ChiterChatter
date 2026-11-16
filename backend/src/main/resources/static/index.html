@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChiterChatter</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ===== LEFT RAIL (servers/workspaces) ===== -->
+    <aside class="rail">
+      <div class="rail-icon active">CC<span class="pill"></span></div>
+      <div class="rail-sep"></div>
+      <div class="rail-icon">D<span class="pill"></span></div>
+      <div class="rail-icon">W<span class="pill"></span></div>
+      <div class="rail-sep"></div>
+      <div class="rail-icon rail-add">+</div>
+    </aside>
+
+    <!-- ===== SIDEBAR (channels / DMs) ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-header">ChiterChatter ▾</div>
+      <div class="sidebar-search">
+        <input id="searchInput" type="text" placeholder="Find or start a conversation" />
+      </div>
+
+      <div class="section-title">
+        <span>Direct Messages</span>
+        <button onclick="placeholder('New DM')" title="New DM">+</button>
+      </div>
+      <ul class="conversation-list" id="dmList"></ul>
+
+      <div class="section-title">
+        <span>Channels</span>
+        <button onclick="placeholder('New channel')" title="New channel">+</button>
+      </div>
+      <ul class="conversation-list" id="channelList"></ul>
+
+      <div class="sidebar-footer">
+        <div class="avatar" id="meAvatar">?</div>
+        <div>
+          <div class="name" id="meName">Guest</div>
+          <div class="status" id="meStatus">offline</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== CHAT ===== -->
+    <main class="chat">
+      <header class="chat-header">
+        <div class="title">
+          <span class="hash" id="chatHash">#</span>
+          <span id="chatTitle">welcome</span>
+          <span class="subtitle" id="chatSubtitle">Pick a conversation to start chatting</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" title="Pinned" onclick="placeholder('Pinned messages')">📌</button>
+          <button class="icon-btn" title="Members" onclick="placeholder('Member list')">👥</button>
+          <button class="icon-btn" title="Voice call (placeholder)" onclick="placeholder('Voice call')">📞</button>
+          <button class="icon-btn" title="Video call (placeholder)" onclick="placeholder('Video call')">📹</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcomeCard">
+          <h2>Welcome to ChiterChatter 👋</h2>
+          <p>Select a direct message or channel on the left to start chatting.</p>
+        </div>
+      </div>
+
+      <div class="join-bar" id="joinBar" style="display:none;">
+        <span>You haven't joined this channel yet.</span>
+        <button class="send" id="joinBtn">Join Channel</button>
+      </div>
+      <div class="composer">
+        <div class="composer-box">
+          <button class="icon-btn" title="Attach (placeholder)" onclick="placeholder('File attach')">📎</button>
+          <input id="messageInput" type="text" placeholder="Message #welcome" disabled />
+          <button class="icon-btn" title="GIF (placeholder)" onclick="placeholder('GIF picker')">🎞️</button>
+          <button class="send" id="sendBtn">Send</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== MEMBERS ===== -->
+    <aside class="members">
+      <h3>Online — <span id="onlineCount">0</span></h3>
+      <div id="membersList"></div>
+    </aside>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-backdrop" id="loginBackdrop">
+    <div class="modal">
+      <h2>Welcome 👋</h2>
+      <label>Username</label>
+      <input id="loginName" type="text" placeholder="your name" />
+      <label>Email</label>
+      <input id="loginEmail" type="email" placeholder="you@company.com" />
+      <button class="primary" id="loginBtn">Enter ChiterChatter</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ import com.chitterChatter.User.UserModel;
 
 
 public interface MessageRepository extends JpaRepository<MessageModel,Integer> {
-    List<MessageModel> findBySenderAndTimeStampAsc(UserModel sender,LocalDateTime timestamp);
+    List<MessageModel> findBySenderAndTimeStamp(UserModel sender,LocalDateTime timestamp);
     List<MessageModel> findByContentOrderByTimeStampAsc(String content);
 
 }

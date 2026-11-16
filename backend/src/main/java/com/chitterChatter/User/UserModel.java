@@ -27,7 +27,7 @@ public class UserModel {
 
     @Id 
     @GeneratedValue(strategy=GenerationType.AUTO)
-    private int userID;
+    private Integer userID;
 
     @Column(nullable=false,length = 50)
     private String userName;

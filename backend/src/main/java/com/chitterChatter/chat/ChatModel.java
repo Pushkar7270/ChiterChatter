@@ -32,7 +32,7 @@ enum ChatType{
 public class ChatModel {
     @Id 
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int chatId;
+    private Integer chatId;
 
     @Enumerated(EnumType.STRING)
     private ChatType chatType;
